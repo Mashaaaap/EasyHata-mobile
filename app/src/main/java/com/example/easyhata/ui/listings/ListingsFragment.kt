@@ -1,0 +1,79 @@
+package com.example.easyhata.ui.listings
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.easyhata.databinding.FragmentListingBinding
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+import com.example.easyhata.ui.detail.DetailFragment
+import com.example.easyhata.R
+
+@AndroidEntryPoint
+class ListingsFragment : Fragment() {
+
+    private var _binding: FragmentListingBinding? = null
+    private val binding get() = _binding!!
+    private val viewModel: ListingsViewModel by viewModels()
+    private lateinit var adapter: ListingsAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentListingBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        setupRecyclerView()
+        observeListings()
+
+        binding.btnFilter.setOnClickListener {
+            // відкрити фільтри (пізніше)
+        }
+    }
+
+    private fun setupRecyclerView() {
+        adapter = ListingsAdapter { listing ->
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, DetailFragment.newInstance(listing.id))
+                .addToBackStack(null)
+                .commit()
+        }
+        binding.rvListings.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvListings.adapter = adapter
+    }
+
+    private fun observeListings() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.uiState.collect { state ->
+                when (state) {
+                    is ListingsUiState.Loading -> {
+                        // показати прогрес
+                    }
+                    is ListingsUiState.Success -> {
+                        adapter.submitList(state.listings)
+                    }
+                    is ListingsUiState.Error -> {
+                        Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

@@ -1,0 +1,29 @@
+package com.example.easyhata.data.model
+
+data class Listing(
+    val id: String,
+    val title: String,
+    val description: String,
+    val type: String?,
+    val price: Double,
+    val currency: String?,
+    val periodOfPrice: String?,
+    val countOfBedrooms: Int?,
+    val countOfBathrooms: Int?,
+    val floor: Int?,
+    val unitNumber: String?,
+    val areaSize: Double,
+    val status: String?,
+    val city: String?,
+    val district: String?,
+    val street: String?,
+    val houseNumber: String?,
+    val latitude: Double?,
+    val longitude: Double?,
+    val images: List<String>?
+)
+
+data class ListingsResponse(
+    val data: List<Listing>,
+    val total: Int
+)

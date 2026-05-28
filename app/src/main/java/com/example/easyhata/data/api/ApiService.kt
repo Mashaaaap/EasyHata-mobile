@@ -1,0 +1,61 @@
+package com.example.easyhata.data.api
+
+import com.example.easyhata.data.model.Listing
+import com.example.easyhata.data.model.ListingsResponse
+import com.example.easyhata.data.model.User
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import retrofit2.http.*
+
+interface ApiService {
+
+    @GET("properties/filtered")
+    suspend fun getFilteredProperties(
+        @Query("city") city: String? = null,
+        @Query("type") type: String? = null,
+        @Query("minPrice") minPrice: Double? = null,
+        @Query("maxPrice") maxPrice: Double? = null,
+        @Query("countOfBedrooms") bedrooms: Int? = null,
+        @Query("status") status: String? = null
+    ): ListingsResponse
+
+    @GET("properties/propertyDetails/{id}")
+    suspend fun getPropertyById(@Path("id") id: String): Listing
+
+    @GET("properties/cities")
+    suspend fun getCities(): List<String>
+
+    @GET("properties/typesOfDeals")
+    suspend fun getTypesOfDeals(): List<String>
+
+    @GET("properties/propertyTypes")
+    suspend fun getPropertyTypes(): List<String>
+
+    @Multipart
+    @POST("properties")
+    suspend fun createProperty(
+        @Part("title") title: RequestBody,
+        @Part("price") price: RequestBody,
+        @Part("areaSize") areaSize: RequestBody,
+        @Part images: List<MultipartBody.Part>?
+    ): Listing
+
+    @POST("auth/registerUser")
+    suspend fun register(@Body body: RegisterRequest): User
+
+    @POST("auth/loginUser")
+    suspend fun login(@Body body: LoginRequest): MessageResponse
+
+    @GET("auth/me")
+    suspend fun getMe(): User
+
+    @POST("auth/logout")
+    suspend fun logout(): MessageResponse
+
+    @GET("favourite-properties")
+    suspend fun getFavorites(): List<Listing>
+
+    data class LoginRequest(val email: String, val password: String)
+    data class RegisterRequest(val email: String, val password: String)
+    data class MessageResponse(val message: String)
+}

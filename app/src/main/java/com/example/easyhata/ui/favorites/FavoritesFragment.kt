@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.easyhata.databinding.FragmentFavoritesBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import com.example.easyhata.ui.detail.DetailFragment
+import com.example.easyhata.R
 
 @AndroidEntryPoint
 class FavoritesFragment : Fragment() {
@@ -30,18 +32,51 @@ class FavoritesFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+        try {
+            super.onViewCreated(view, savedInstanceState)
 
-        adapter = FavoritesAdapter { listing ->
-            // перехід на деталі
-        }
-        binding.rvFavorites.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvFavorites.adapter = adapter
+            adapter = FavoritesAdapter(
+                onClick = { listing ->
+                    try {
+                        parentFragmentManager.beginTransaction()
+                            .replace(R.id.fragmentContainer, DetailFragment.newInstance(listing.id))
+                            .addToBackStack(null)
+                            .commit()
+                    } catch (e: Exception) {
+                        android.util.Log.e("FavoritesFragment", "Error navigating to detail", e)
+                    }
+                },
+                onFavoriteClick = { listing ->
+                    try {
+                        viewModel.toggleFavorite(listing)
+                    } catch (e: Exception) {
+                        android.util.Log.e("FavoritesFragment", "Error toggling favorite", e)
+                    }
+                }
+            )
+            binding.rvFavorites.layoutManager = LinearLayoutManager(requireContext())
+            binding.rvFavorites.adapter = adapter
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.favorites.collect { listings ->
-                adapter.submitList(listings)
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    viewModel.favorites.collect { listings ->
+                        adapter.submitList(listings)
+                    }
+                } catch (e: Exception) {
+                    android.util.Log.e("FavoritesFragment", "Error collecting favorites", e)
+                }
             }
+        } catch (e: Exception) {
+            android.util.Log.e("FavoritesFragment", "Error in onViewCreated", e)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        try {
+            viewModel.loadFavorites()
+        } catch (e: Exception) {
+            android.util.Log.e("FavoritesFragment", "Error in onResume", e)
         }
     }
 

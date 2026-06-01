@@ -4,6 +4,7 @@ import com.example.easyhata.data.model.ChatTokenResponse
 import com.example.easyhata.data.model.Listing
 import com.example.easyhata.data.model.ListingsResponse
 import com.example.easyhata.data.model.User
+import com.example.easyhata.data.model.FavouritePropertyWrapper
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.http.*
@@ -54,7 +55,13 @@ interface ApiService {
     suspend fun logout(): MessageResponse
 
     @GET("favourite-properties")
-    suspend fun getFavorites(): List<Listing>
+    suspend fun getFavorites(): List<FavouritePropertyWrapper>
+
+    @POST("favourite-properties/{id}")
+    suspend fun addFavorite(@Path("id") id: String): okhttp3.ResponseBody
+
+    @DELETE("favourite-properties/{id}")
+    suspend fun removeFavorite(@Path("id") id: String): okhttp3.ResponseBody
 
     @GET("chat/token")
     suspend fun getChatToken(): ChatTokenResponse

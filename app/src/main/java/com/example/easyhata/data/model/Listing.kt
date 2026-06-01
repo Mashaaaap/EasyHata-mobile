@@ -21,7 +21,8 @@ data class Listing(
     val latitude: Double?,
     val longitude: Double?,
     val images: List<String>?,
-    val owner: OwnerInfo?
+    val owner: OwnerInfo?,
+    val isFavorite: Boolean = false
 )
 
 data class OwnerInfo(
@@ -33,4 +34,12 @@ data class OwnerInfo(
 data class ListingsResponse(
     val data: List<Listing>,
     val total: Int
+)
+
+data class FavouritePropertyWrapper(
+    val id: Int,
+    val userId: Int,
+    val propertyId: Int,
+    val property: Listing,
+    val createdAt: String
 )

@@ -14,9 +14,14 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import com.example.easyhata.ui.detail.DetailFragment
 import com.example.easyhata.R
+import com.example.easyhata.util.SessionManager
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ListingsFragment : Fragment() {
+
+    @Inject
+    lateinit var sessionManager: SessionManager
 
     private var _binding: FragmentListingBinding? = null
     private val binding get() = _binding!!
@@ -48,12 +53,21 @@ class ListingsFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        adapter = ListingsAdapter { listing ->
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, DetailFragment.newInstance(listing.id))
-                .addToBackStack(null)
-                .commit()
-        }
+        adapter = ListingsAdapter(
+            onClick = { listing ->
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, DetailFragment.newInstance(listing.id))
+                    .addToBackStack(null)
+                    .commit()
+            },
+            onFavoriteClick = { listing ->
+                if (sessionManager.isLoggedIn()) {
+                    viewModel.toggleFavorite(listing)
+                } else {
+                    Toast.makeText(requireContext(), "Увійдіть, щоб додавати в обране", Toast.LENGTH_SHORT).show()
+                }
+            }
+        )
         binding.rvListings.layoutManager = LinearLayoutManager(requireContext())
         binding.rvListings.adapter = adapter
     }
@@ -74,6 +88,11 @@ class ListingsFragment : Fragment() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.loadListings()
     }
 
     override fun onDestroyView() {

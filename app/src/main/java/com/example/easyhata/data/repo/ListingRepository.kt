@@ -40,7 +40,27 @@ class ListingRepository @Inject constructor(
 
     suspend fun getFavorites(): Result<List<Listing>> {
         return try {
-            Result.success(api.getFavorites())
+            val response = api.getFavorites()
+            val listings = response.map { wrapper ->
+                wrapper.property.copy(isFavorite = true)
+            }
+            Result.success(listings)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun addFavorite(id: String): Result<okhttp3.ResponseBody> {
+        return try {
+            Result.success(api.addFavorite(id))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun removeFavorite(id: String): Result<okhttp3.ResponseBody> {
+        return try {
+            Result.success(api.removeFavorite(id))
         } catch (e: Exception) {
             Result.failure(e)
         }

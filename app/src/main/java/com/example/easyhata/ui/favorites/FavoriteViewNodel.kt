@@ -22,10 +22,46 @@ class FavoritesViewModel @Inject constructor(
         loadFavorites()
     }
 
-    private fun loadFavorites() {
+    fun loadFavorites() {
         viewModelScope.launch {
             repository.getFavorites()
-                .onSuccess { _favorites.value = it }
+                .onSuccess { list ->
+                    try {
+                        _favorites.value = list.filterNotNull().map { it.copy(isFavorite = true) }
+                    } catch (e: Exception) {
+                        android.util.Log.e("FavoritesViewModel", "Error mapping favorites", e)
+                        _favorites.value = emptyList()
+                    }
+                }
+                .onFailure { e ->
+                    android.util.Log.e("FavoritesViewModel", "Error loading favorites", e)
+                    _favorites.value = emptyList()
+                }
+        }
+    }
+
+    fun toggleFavorite(listing: Listing) {
+        viewModelScope.launch {
+            try {
+                val isFav = listing.isFavorite
+                val result = if (isFav) {
+                    repository.removeFavorite(listing.id)
+                } else {
+                    repository.addFavorite(listing.id)
+                }
+
+                result.onSuccess {
+                    if (isFav) {
+                        _favorites.value = _favorites.value.filter { it.id != listing.id }
+                    } else {
+                        _favorites.value = _favorites.value + listing.copy(isFavorite = true)
+                    }
+                }.onFailure { e ->
+                    android.util.Log.e("FavoritesViewModel", "Error toggling favorite", e)
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("FavoritesViewModel", "Error in toggleFavorite", e)
+            }
         }
     }
 }

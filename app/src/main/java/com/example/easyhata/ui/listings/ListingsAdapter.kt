@@ -11,7 +11,8 @@ import com.example.easyhata.data.model.Listing
 import com.example.easyhata.databinding.ListingItemBinding
 
 class ListingsAdapter(
-    private val onClick: (Listing) -> Unit
+    private val onClick: (Listing) -> Unit,
+    private val onFavoriteClick: (Listing) -> Unit
 ) : ListAdapter<Listing, ListingsAdapter.ViewHolder>(DiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -44,6 +45,16 @@ class ListingsAdapter(
                 .placeholder(R.drawable.ic_launcher_background)
                 .into(binding.ivPhoto)
 
+            // Зірочка: колір та стан
+            if (listing.isFavorite) {
+                binding.btnFavorite.setImageResource(android.R.drawable.btn_star_big_on)
+                binding.btnFavorite.setColorFilter(android.graphics.Color.parseColor("#FFC107"))
+            } else {
+                binding.btnFavorite.setImageResource(android.R.drawable.btn_star_big_off)
+                binding.btnFavorite.clearColorFilter()
+            }
+
+            binding.btnFavorite.setOnClickListener { onFavoriteClick(listing) }
             binding.root.setOnClickListener { onClick(listing) }
         }
     }

@@ -70,17 +70,26 @@ class DetailFragment : Fragment() {
 
         binding.btnContact.setOnClickListener {
             if (sessionManager.isLoggedIn()) {
-                val ownerId = viewModel.listing.value?.owner?.id?.toString() ?: return@setOnClickListener
+                val ownerIdStr = viewModel.listing.value?.owner?.id?.toString() ?: return@setOnClickListener
+                val ownerIdInt = viewModel.listing.value?.owner?.id ?: return@setOnClickListener
                 val currentUserId = sessionManager.getUserId() ?: return@setOnClickListener
-                val propertyId = arguments?.getString("id") ?: return@setOnClickListener
+                val propertyIdStr = arguments?.getString("id") ?: return@setOnClickListener
+                val propertyIdInt = propertyIdStr.toIntOrNull()
 
-                parentFragmentManager.beginTransaction()
-                    .replace(R.id.fragmentContainer, ChatMessagesFragment.newInstance(
-                        cid = "messaging:property-$propertyId",
-                        ownerId = ownerId
-                    ))
-                    .addToBackStack(null)
-                    .commit()
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        viewModel.createChatChannel(ownerIdInt, propertyIdInt)
+                        parentFragmentManager.beginTransaction()
+                            .replace(R.id.fragmentContainer, ChatMessagesFragment.newInstance(
+                                cid = "messaging:property-$propertyIdStr",
+                                ownerId = ownerIdStr
+                            ))
+                            .addToBackStack(null)
+                            .commit()
+                    } catch (e: Exception) {
+                        // Optionally handle failure
+                    }
+                }
             } else {
                 parentFragmentManager.beginTransaction()
                     .replace(R.id.fragmentContainer, LoginFragment())

@@ -14,4 +14,13 @@ class ChatRepository @Inject constructor(
             Result.failure(e)
         }
     }
+
+    suspend fun createChannel(targetUserId: Int, propertyId: Int?): Result<Unit> {
+        return try {
+            api.createChannel(ApiService.CreateChannelRequest(targetUserId, propertyId))
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

@@ -58,6 +58,10 @@ interface ApiService {
 
     @GET("chat/token")
     suspend fun getChatToken(): ChatTokenResponse
+
+    @POST("chat/channel")
+    suspend fun createChannel(@Body body: CreateChannelRequest): okhttp3.ResponseBody
+    data class CreateChannelRequest(val targetUserId: Int, val propertyId: Int?)
     data class LoginRequest(val email: String, val password: String)
     data class RegisterRequest(
         val email: String,

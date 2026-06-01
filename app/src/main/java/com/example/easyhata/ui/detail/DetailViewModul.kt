@@ -8,11 +8,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import com.example.easyhata.data.repo.ChatRepository
 import javax.inject.Inject
 
 @HiltViewModel
 class DetailViewModul @Inject constructor(
-    private val repository: ListingRepository
+    private val repository: ListingRepository,
+    private val chatRepository: ChatRepository
 ) : ViewModel() {
 
     private val _listing = MutableStateFlow<Listing?>(null)
@@ -23,5 +25,9 @@ class DetailViewModul @Inject constructor(
             repository.getPropertyById(id)
                 .onSuccess { _listing.value = it }
         }
+    }
+
+    suspend fun createChatChannel(targetUserId: Int, propertyId: Int?) {
+        chatRepository.createChannel(targetUserId, propertyId)
     }
 }

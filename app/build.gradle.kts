@@ -44,6 +44,7 @@ android {
 
 dependencies {
     implementation("io.getstream:stream-chat-android-ui-components:6.4.0")
+    implementation("io.getstream:stream-chat-android-offline:6.4.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

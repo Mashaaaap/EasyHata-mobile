@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import android.content.Context
+import io.getstream.chat.android.offline.plugin.factory.StreamOfflinePluginFactory
 
 @HiltViewModel
 class ChatViewModel @Inject constructor(
@@ -27,14 +28,23 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             chatRepository.getChatToken()
                 .onSuccess { response ->
+                    val offlinePluginFactory = StreamOfflinePluginFactory(
+                        appContext = context
+                    )
+                    val statePluginFactory = io.getstream.chat.android.state.plugin.factory.StreamStatePluginFactory(
+                        config = io.getstream.chat.android.state.plugin.config.StatePluginConfig(),
+                        appContext = context
+                    )
+
                     val client = ChatClient.Builder(response.apiKey, context)
+                        .withPlugins(offlinePluginFactory, statePluginFactory)
                         .build()
 
                     val user = io.getstream.chat.android.models.User(
                         id = sessionManager.getUserId() ?: ""
                     )
 
-                    client.connectUser(user, response.token).enqueue { result ->
+                    client.connectUser(user, response.token).enqueue { result: io.getstream.result.Result<*> ->
                         if (result.isSuccess) {
                             _chatState.value = ChatUiState.Ready(
                                 token = response.token,

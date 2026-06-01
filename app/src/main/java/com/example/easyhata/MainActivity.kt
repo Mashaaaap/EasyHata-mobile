@@ -10,6 +10,7 @@ import com.example.easyhata.util.SessionManager
 import javax.inject.Inject
 import com.example.easyhata.ui.favorites.FavoritesFragment
 import com.example.easyhata.ui.profile.ProfileFragment
+import com.example.easyhata.ui.chat.ChatFragment
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -64,8 +65,17 @@ class MainActivity : AppCompatActivity() {
                     }
                     true
                 }
-                R.id.nav_map -> {
-                    // відкрити карту (пізніше)
+                R.id.nav_chat -> {
+                    if (sessionManager.isLoggedIn()) {
+                        supportFragmentManager.beginTransaction()
+                            .replace(R.id.fragmentContainer, ChatFragment())
+                            .commit()
+                    } else {
+                        supportFragmentManager.beginTransaction()
+                            .replace(R.id.fragmentContainer, LoginFragment())
+                            .addToBackStack(null)
+                            .commit()
+                    }
                     true
                 }
                 else -> false

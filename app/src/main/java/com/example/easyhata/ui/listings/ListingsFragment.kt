@@ -39,7 +39,11 @@ class ListingsFragment : Fragment() {
         observeListings()
 
         binding.btnFilter.setOnClickListener {
-            // відкрити фільтри (пізніше)
+            val bottomSheet = FilterBottomSheet()
+            bottomSheet.onFiltersApplied = { city, minPrice, maxPrice, rooms ->
+                viewModel.loadListings(city, null, minPrice, maxPrice, rooms)
+            }
+            bottomSheet.show(parentFragmentManager, "filters")
         }
     }
 

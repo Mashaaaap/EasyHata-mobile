@@ -20,7 +20,14 @@ data class Listing(
     val houseNumber: String?,
     val latitude: Double?,
     val longitude: Double?,
-    val images: List<String>?
+    val images: List<String>?,
+    val owner: OwnerInfo?
+)
+
+data class OwnerInfo(
+    val id: Int,
+    val firstName: String?,
+    val lastName: String?
 )
 
 data class ListingsResponse(

@@ -1,5 +1,6 @@
 package com.example.easyhata.data.api
 
+import com.example.easyhata.data.model.ChatTokenResponse
 import com.example.easyhata.data.model.Listing
 import com.example.easyhata.data.model.ListingsResponse
 import com.example.easyhata.data.model.User
@@ -55,7 +56,17 @@ interface ApiService {
     @GET("favourite-properties")
     suspend fun getFavorites(): List<Listing>
 
+    @GET("chat/token")
+    suspend fun getChatToken(): ChatTokenResponse
     data class LoginRequest(val email: String, val password: String)
-    data class RegisterRequest(val email: String, val password: String)
+    data class RegisterRequest(
+        val email: String,
+        val password: String,
+        val firstName: String,
+        val lastName: String,
+        val phone: String,
+        val dateOfBirth: String,
+        val role: String = "customer"
+    )
     data class MessageResponse(val message: String)
 }

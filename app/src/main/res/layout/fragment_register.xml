@@ -67,6 +67,42 @@
             android:paddingHorizontal="16dp"
             android:layout_marginBottom="24dp"/>
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ваша мета:"
+            android:textSize="16sp"
+            android:layout_marginTop="12dp"/>
+
+        <RadioGroup
+            android:id="@+id/rgPurpose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp">
+
+            <RadioButton
+                android:id="@+id/rbBuy"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Купити"/>
+
+            <RadioButton
+                android:id="@+id/rbSell"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Продати"/>
+
+            <RadioButton
+                android:id="@+id/rbRent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Орендувати"/>
+        </RadioGroup>
+
         <Button
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"

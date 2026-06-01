@@ -7,14 +7,21 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.easyhata.R
 import com.example.easyhata.databinding.FragmentAgeCheckBinding
+import com.example.easyhata.util.SessionManager
+import dagger.hilt.android.AndroidEntryPoint
 import java.time.LocalDate
 import java.time.Period
 import java.time.format.DateTimeFormatter
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class AgeCheckFragment : Fragment() {
 
     private var _binding: FragmentAgeCheckBinding? = null
     private val binding get() = _binding!!
+
+    @Inject
+    lateinit var sessionManager: SessionManager
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -46,6 +53,8 @@ class AgeCheckFragment : Fragment() {
                     binding.tvAgeError.visibility = View.VISIBLE
                 } else {
                     binding.tvAgeError.visibility = View.GONE
+                    val isoFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+                    sessionManager.saveDateOfBirth(birthDate.format(isoFormatter))
                     parentFragmentManager.beginTransaction()
                         .replace(R.id.fragmentContainer, RegisterFragment())
                         .addToBackStack(null)

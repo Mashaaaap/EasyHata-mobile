@@ -27,7 +27,8 @@ class ListingsViewModel @Inject constructor(
         city: String? = null,
         type: String? = null,
         minPrice: Double? = null,
-        maxPrice: Double? = null
+        maxPrice: Double? = null,
+        rooms: Int? = null
     ) {
         viewModelScope.launch {
             _uiState.value = ListingsUiState.Loading

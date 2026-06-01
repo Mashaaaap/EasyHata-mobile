@@ -5,9 +5,9 @@
         android:icon="@android:drawable/ic_menu_search"
         android:title="Каталог"/>
     <item
-        android:id="@+id/nav_map"
-        android:icon="@android:drawable/ic_dialog_map"
-        android:title="Карта"/>
+        android:id="@+id/nav_chat"
+        android:icon="@android:drawable/ic_menu_send"
+        android:title="Чати"/>
     <item
         android:id="@+id/nav_favorites"
         android:icon="@android:drawable/btn_star_big_off"

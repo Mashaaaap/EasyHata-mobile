@@ -34,17 +34,31 @@ class RegisterFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnRegister.setOnClickListener {
-            val firstName = binding.etFirstName.text.toString()
-            val lastName = binding.etLastName.text.toString()
-            val email = binding.etEmail.text.toString()
-            val password = binding.etPassword.text.toString()
+            val firstName = binding.etFirstName.text.toString().trim()
+            val lastName = binding.etLastName.text.toString().trim()
+            val email = binding.etEmail.text.toString().trim()
+            val password = binding.etPassword.text.toString().trim()
+            val phone = binding.etPhone.text.toString().trim()
 
-            if (firstName.isEmpty() || email.isEmpty() || password.isEmpty()) {
+            val purpose = when (binding.rgPurpose.checkedRadioButtonId) {
+                R.id.rbSell -> "SELL"
+                R.id.rbRent -> "RENT"
+                R.id.rbBuy  -> "BUY"
+                else -> ""
+            }
+
+            if (firstName.isEmpty() || lastName.isEmpty() || email.isEmpty()
+                || password.isEmpty() || phone.isEmpty()) {
                 Toast.makeText(requireContext(), "Заповніть всі поля", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            viewModel.register(email, password)
+            if (purpose.isEmpty()) {
+                Toast.makeText(requireContext(), "Оберіть мету", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            viewModel.register(email, password, firstName, lastName, phone)
         }
 
         viewLifecycleOwner.lifecycleScope.launch {

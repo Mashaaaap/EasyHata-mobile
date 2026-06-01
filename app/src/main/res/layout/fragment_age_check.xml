@@ -29,7 +29,7 @@
         android:id="@+id/etDateOfBirth"
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:hint="Enter your date of birth"
+        android:hint="Your date of birth (dd/MM/yyyy)"
         android:background="@drawable/bg_input"
         android:paddingHorizontal="16dp"
         android:inputType="date"

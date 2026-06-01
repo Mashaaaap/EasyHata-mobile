@@ -16,6 +16,7 @@ import com.example.easyhata.util.SessionManager
 import javax.inject.Inject
 import com.example.easyhata.R
 import com.example.easyhata.ui.auth.LoginFragment
+import com.example.easyhata.ui.chat.ChatMessagesFragment
 
 @AndroidEntryPoint
 class DetailFragment : Fragment() {
@@ -69,7 +70,17 @@ class DetailFragment : Fragment() {
 
         binding.btnContact.setOnClickListener {
             if (sessionManager.isLoggedIn()) {
-                // відкрити чат (пізніше)
+                val ownerId = viewModel.listing.value?.owner?.id?.toString() ?: return@setOnClickListener
+                val currentUserId = sessionManager.getUserId() ?: return@setOnClickListener
+                val propertyId = arguments?.getString("id") ?: return@setOnClickListener
+
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, ChatMessagesFragment.newInstance(
+                        cid = "messaging:property-$propertyId",
+                        ownerId = ownerId
+                    ))
+                    .addToBackStack(null)
+                    .commit()
             } else {
                 parentFragmentManager.beginTransaction()
                     .replace(R.id.fragmentContainer, LoginFragment())

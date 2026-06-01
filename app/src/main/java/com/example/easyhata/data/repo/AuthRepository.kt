@@ -18,10 +18,25 @@ class AuthRepository @Inject constructor(
         }
     }
 
-    suspend fun register(email: String, password: String): Result<User> {
+    suspend fun register(
+        email: String,
+        password: String,
+        firstName: String,
+        lastName: String,
+        phone: String,
+        dateOfBirth: String
+    ): Result<User> {
         return try {
-            Result.success(api.register(RegisterRequest(email, password)))
+            Result.success(api.register(RegisterRequest(
+                email = email,
+                password = password,
+                firstName = firstName,
+                lastName = lastName,
+                phone = phone,
+                dateOfBirth = dateOfBirth
+            )))
         } catch (e: Exception) {
+            android.util.Log.e("AUTH", "Register error: ${e.message}", e)
             Result.failure(e)
         }
     }

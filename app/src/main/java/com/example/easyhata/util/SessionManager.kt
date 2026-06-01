@@ -15,4 +15,9 @@ class SessionManager @Inject constructor(
     fun getToken(): String? = prefs.getString("token", null)
     fun isLoggedIn(): Boolean = getToken() != null
     fun clear() = prefs.edit().clear().apply()
+    fun saveUserId(id: String) = prefs.edit().putString("userId", id).apply()
+    fun getUserId(): String? = prefs.getString("userId", null)
+
+    fun saveDateOfBirth(date: String) = prefs.edit().putString("dateOfBirth", date).apply()
+    fun getDateOfBirth(): String? = prefs.getString("dateOfBirth", null)
 }
